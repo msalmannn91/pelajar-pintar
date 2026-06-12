@@ -1,0 +1,140 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5" />
+<meta name="theme-color" content="#0F172A" />
+<title>Pelajar Pintar — Platform Produktivitas Belajar</title>
+<meta name="description" content="Pelajar Pintar adalah platform produktivitas belajar premium untuk pelajar Indonesia. Atur tugas, jadwal, habit, fokus, dan target dalam satu tempat." />
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet" />
+<link rel="stylesheet" href="./style.css" />
+<script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.min.js" defer></script>
+</head>
+<body>
+
+<!-- ONBOARDING -->
+<div id="onboarding" class="onboarding hidden">
+  <div class="onb-card">
+    <div class="onb-progress"><div class="onb-progress-bar" id="onbBar"></div></div>
+    <div class="onb-step" data-step="1">
+      <div class="onb-logo">PELAJAR<span>PINTAR</span></div>
+      <h1>Selamat datang 👋</h1>
+      <p>Platform produktivitas belajar premium untuk pelajar Indonesia. Atur tugas, fokus, dan targetmu dalam satu tempat.</p>
+      <button class="btn btn-primary onb-next">Mulai Sekarang</button>
+    </div>
+    <div class="onb-step hidden" data-step="2">
+      <h2>Data Diri</h2>
+      <p class="muted">Kenalan dulu yuk.</p>
+      <label>Nama Lengkap</label>
+      <input type="text" id="onbName" placeholder="Contoh: Budi Santoso" />
+      <label>Nama Panggilan</label>
+      <input type="text" id="onbNick" placeholder="Contoh: Budi" />
+      <label>Foto Profil (opsional)</label>
+      <input type="file" id="onbAvatar" accept="image/*" />
+      <div class="onb-actions">
+        <button class="btn btn-ghost onb-prev">Kembali</button>
+        <button class="btn btn-primary onb-next">Lanjut</button>
+      </div>
+    </div>
+    <div class="onb-step hidden" data-step="3">
+      <h2>Data Akademik</h2>
+      <p class="muted">Biar dashboard sesuai dengan jenjangmu.</p>
+      <label>Jenjang</label>
+      <select id="onbJenjang">
+        <option value="">Pilih jenjang</option>
+        <option>SMP</option><option>SMA</option><option>SMK</option><option>Mahasiswa</option>
+      </select>
+      <label>Sekolah / Kampus</label>
+      <input type="text" id="onbSchool" placeholder="Nama sekolah / kampus" />
+      <label>Kelas / Semester</label>
+      <input type="text" id="onbClass" placeholder="Contoh: XII / Semester 5" />
+      <label>Jurusan</label>
+      <input type="text" id="onbMajor" placeholder="Contoh: TKJ / IT / IPA" />
+      <div class="onb-actions">
+        <button class="btn btn-ghost onb-prev">Kembali</button>
+        <button class="btn btn-primary onb-next">Lanjut</button>
+      </div>
+    </div>
+    <div class="onb-step hidden" data-step="4">
+      <h2>Target Belajar</h2>
+      <p class="muted">Apa target utamamu saat ini?</p>
+      <textarea id="onbTarget" placeholder="Contoh: Lulus dengan nilai terbaik dan kuasai jaringan dasar."></textarea>
+      <div class="onb-actions">
+        <button class="btn btn-ghost onb-prev">Kembali</button>
+        <button class="btn btn-primary onb-next">Lanjut</button>
+      </div>
+    </div>
+    <div class="onb-step hidden" data-step="5">
+      <div class="onb-done">✨</div>
+      <h2>Semua siap!</h2>
+      <p>Selamat datang di Pelajar Pintar. Mari mulai perjalanan belajarmu hari ini.</p>
+      <button class="btn btn-primary" id="onbFinish">Masuk Dashboard</button>
+    </div>
+  </div>
+</div>
+
+<!-- APP -->
+<div id="app" class="app hidden">
+  <aside class="sidebar" id="sidebar">
+    <div class="brand">
+      <div class="brand-mark">PP</div>
+      <div class="brand-text">PELAJAR<span>PINTAR</span></div>
+      <button class="sidebar-close" id="sidebarClose" aria-label="Tutup menu">✕</button>
+    </div>
+    <nav class="nav" id="nav">
+      <a data-view="dashboard" class="nav-item active"><span class="ico">▦</span>Dashboard</a>
+      <a data-view="todo" class="nav-item"><span class="ico">✓</span>To Do List</a>
+      <a data-view="schedule" class="nav-item"><span class="ico">⏱</span>Jadwal Belajar</a>
+      <a data-view="notes" class="nav-item"><span class="ico">✎</span>Catatan Pintar</a>
+      <a data-view="habit" class="nav-item"><span class="ico">♥</span>Habit Tracker</a>
+      <a data-view="goal" class="nav-item"><span class="ico">◎</span>Target Belajar</a>
+      <a data-view="progress" class="nav-item"><span class="ico">▤</span>Progress Tracker</a>
+      <a data-view="money" class="nav-item"><span class="ico">$</span>Money Budget</a>
+      <a data-view="focus" class="nav-item"><span class="ico">◐</span>Focus Timer</a>
+      <a data-view="exam" class="nav-item"><span class="ico">▣</span>Ujian</a>
+      <a data-view="calendar" class="nav-item"><span class="ico">▥</span>Kalender Akademik</a>
+      <a data-view="tkj" class="nav-item"><span class="ico">⌬</span>TKJ Toolkit</a>
+      <a data-view="stats" class="nav-item"><span class="ico">▴</span>Statistik</a>
+      <a data-view="profile" class="nav-item"><span class="ico">◉</span>Profil</a>
+      <a data-view="settings" class="nav-item"><span class="ico">⚙</span>Settings</a>
+    </nav>
+    <div class="sidebar-foot">
+      <div class="level-card" id="levelCard"></div>
+    </div>
+  </aside>
+
+  <main class="main">
+    <header class="topbar">
+      <button class="icon-btn" id="sidebarToggle" aria-label="Buka menu">☰</button>
+      <div class="search" id="openPalette">
+        <span>⌕</span> Cari atau jalankan perintah… <kbd>Ctrl K</kbd>
+      </div>
+      <div class="top-actions">
+        <button class="icon-btn" id="quickAdd" title="Quick add">＋</button>
+        <div class="avatar" id="topAvatar"></div>
+      </div>
+    </header>
+
+    <section class="view-host" id="viewHost"></section>
+  </main>
+</div>
+
+<!-- Command Palette -->
+<div id="palette" class="palette hidden">
+  <div class="palette-card">
+    <input id="paletteInput" type="text" placeholder="Ketik perintah atau navigasi…" />
+    <div id="paletteList" class="palette-list"></div>
+  </div>
+</div>
+
+<!-- Modal Host -->
+<div id="modal" class="modal hidden"><div class="modal-card" id="modalCard"></div></div>
+
+<!-- Toast -->
+<div id="toast" class="toast"></div>
+
+<script src="./script.js" defer></script>
+</body>
+</html>
